@@ -1,0 +1,44 @@
+---
+interface Props {
+  items: readonly string[];
+  tone?: 'magenta' | 'cyan' | 'purple' | 'gold';
+}
+const { items, tone = 'magenta' } = Astro.props;
+const loop = [...items, ...items];
+---
+<div class:list={['marquee', `t-${tone}`]} aria-hidden="true">
+  <div class="marquee__track">
+    {loop.map((t) => (
+      <span class="marquee__item">{t}<span class="marquee__star">★</span></span>
+    ))}
+  </div>
+</div>
+
+<style>
+  .marquee {
+    position: relative; overflow: hidden; padding: 14px 0;
+    border-top: 2px solid var(--hue); border-bottom: 2px solid var(--hue);
+    background: #0a0518; box-shadow: 0 0 18px rgba(0, 0, 0, 0.4);
+    z-index: var(--z-content);
+  }
+  .t-magenta { --hue: var(--neon-magenta); --gl: var(--text-glow-magenta); }
+  .t-cyan    { --hue: var(--neon-cyan);    --gl: var(--text-glow-cyan); }
+  .t-purple  { --hue: var(--neon-purple);  --gl: var(--text-glow-purple); }
+  .t-gold    { --hue: var(--sun-gold);     --gl: var(--text-glow-gold); }
+
+  .marquee__track {
+    display: inline-flex; white-space: nowrap; will-change: transform;
+    animation: marquee 30s linear infinite;
+  }
+  .marquee:hover .marquee__track { animation-play-state: paused; }
+  .marquee__item {
+    font-family: var(--font-display); font-weight: 800; font-size: 1.2rem;
+    text-transform: uppercase; letter-spacing: 0.06em;
+    color: var(--hue); text-shadow: var(--gl); padding: 0 26px;
+  }
+  .marquee__star { color: var(--chrome-600); text-shadow: none; margin-left: 20px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .marquee__track { animation: none; transform: none; }
+  }
+</style>

@@ -1,0 +1,109 @@
+/* ============================================================
+   COLORS — Synthwave / Outrun
+   Hot neon on near-black. Magenta + cyan + electric purple,
+   sunset gold/orange accents.
+
+   Neon hues are stored as space-separated RGB CHANNELS so every
+   glow (text-shadow / box-shadow) is derived from them. Swapping
+   a palette (Konami easter egg) only overrides the channel vars
+   and the whole neon system — fills AND glows — recolors together.
+   ============================================================ */
+
+:root {
+  /* --- Neon hue channels (R G B) --- */
+  --magenta-rgb: 255 46 151;
+  --pink-rgb:    255 92 184;
+  --cyan-rgb:    46 242 255;
+  --purple-rgb:  192 118 247; /* electric violet — lifted for contrast on dark */
+  --blue-rgb:    91 107 255;
+  --gold-rgb:    255 211 25;
+  --orange-rgb:  255 138 61;
+  --coral-rgb:   255 94 91;
+
+  /* --- Voids — deep purple-blacks for backgrounds --- */
+  --void-900: #07040f;   /* deepest, page base */
+  --void-800: #0d0820;   /* primary surface */
+  --void-700: #150d2e;   /* raised surface / cards */
+  --void-600: #1f1440;   /* hover surface / wells */
+  --void-500: #2c1d5a;   /* borders on dark */
+
+  /* --- Neons (derived from channels) --- */
+  --neon-magenta:   rgb(var(--magenta-rgb));
+  --neon-pink:      rgb(var(--pink-rgb));
+  --neon-cyan:      rgb(var(--cyan-rgb));
+  --neon-cyan-deep: #00c2d6;
+  --neon-purple:    rgb(var(--purple-rgb));
+  --neon-blue:      rgb(var(--blue-rgb));
+
+  /* --- Sunset --- */
+  --sun-gold:   rgb(var(--gold-rgb));
+  --sun-orange: rgb(var(--orange-rgb));
+  --sun-coral:  rgb(var(--coral-rgb));
+
+  /* --- Light end — text on dark --- */
+  --chrome-50:  #fdf4ff;     /* near-white, slight pink */
+  --chrome-200: #ddd0f2;     /* body text (nudged lighter for contrast) */
+  --chrome-400: #a897ce;     /* muted text (nudged lighter for contrast) */
+  --chrome-600: #8c7cb2;     /* faint labels (lifted to clear 4.5:1 on void) */
+
+  /* --- Gradients --- */
+  --grad-sunset: linear-gradient(180deg, #ff2e97 0%, #ff6a3d 55%, #ffd319 100%);
+  --grad-dusk:   linear-gradient(135deg, #b14aed 0%, #ff2e97 50%, #ff8a3d 100%);
+  --grad-cyber:  linear-gradient(90deg, #2ef2ff 0%, #b14aed 50%, #ff2e97 100%);
+  --grad-screen: radial-gradient(120% 120% at 50% 0%, #1f1440 0%, #0d0820 55%, #07040f 100%);
+
+  /* ---- SEMANTIC ALIASES ---- */
+  --bg-page:        var(--void-900);
+  --surface:        var(--void-800);
+  --surface-card:   var(--void-700);
+  --surface-raised: var(--void-600);
+  --surface-well:   var(--void-600);
+
+  --text-strong: var(--chrome-50);
+  --text-body:   var(--chrome-200);
+  --text-muted:  var(--chrome-400);
+  --text-faint:  var(--chrome-600);
+
+  --accent:      var(--neon-magenta);
+  --accent-2:    var(--neon-cyan);
+  --accent-3:    var(--neon-purple);
+  --accent-warm: var(--sun-gold);
+
+  --border:      var(--void-500);
+  --border-neon: var(--neon-magenta);
+  --grid-line:   rgb(var(--magenta-rgb) / .35);
+  --grid-line-2: rgb(var(--cyan-rgb) / .22);
+
+  --link:       var(--neon-cyan);
+  --link-hover: var(--neon-pink);
+  --focus-ring: var(--neon-cyan);
+}
+
+/* ============================================================
+   ALTERNATE PALETTES — cycled by the Konami easter egg.
+   Only the hue channels change; every fill + glow follows.
+   ============================================================ */
+
+:root[data-palette="miami"] {
+  --magenta-rgb: 255 77 157;
+  --pink-rgb:    255 133 192;
+  --cyan-rgb:    0 224 213;
+  --purple-rgb:  255 138 61;
+  --gold-rgb:    255 209 102;
+}
+
+:root[data-palette="toxic"] {
+  --magenta-rgb: 57 255 20;
+  --pink-rgb:    125 255 107;
+  --cyan-rgb:    0 255 240;
+  --purple-rgb:  182 255 0;
+  --gold-rgb:    198 255 0;
+}
+
+:root[data-palette="vapor"] {
+  --magenta-rgb: 255 156 227;
+  --pink-rgb:    255 194 236;
+  --cyan-rgb:    156 215 255;
+  --purple-rgb:  201 163 255;
+  --gold-rgb:    255 214 224;
+}

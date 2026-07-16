@@ -1,0 +1,27 @@
+---
+interface Props {
+  tone?: 'magenta' | 'cyan' | 'purple' | 'gold';
+  solid?: boolean;
+  class?: string;
+}
+const { tone = 'magenta', solid = false, class: cls = '' } = Astro.props;
+---
+<span class:list={['badge', `t-${tone}`, { solid }, cls]}><slot /></span>
+
+<style>
+  .badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: var(--font-mono); font-size: var(--fs-xs); font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.12em;
+    padding: 5px 12px; border-radius: var(--radius-pill);
+    border: 1.5px solid var(--hue); color: var(--hue);
+    background: rgba(255, 255, 255, 0.02); white-space: nowrap;
+  }
+  .t-magenta { --hue: var(--neon-magenta); --gl: var(--glow-magenta-sm); }
+  .t-cyan    { --hue: var(--neon-cyan);    --gl: var(--glow-cyan-sm); }
+  .t-purple  { --hue: var(--neon-purple);  --gl: var(--glow-purple-sm); }
+  .t-gold    { --hue: var(--sun-gold);     --gl: var(--glow-gold); }
+  .badge.solid {
+    color: var(--void-900); background: var(--hue); box-shadow: var(--gl);
+  }
+</style>

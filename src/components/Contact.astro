@@ -1,0 +1,71 @@
+---
+import SectionLabel from './SectionLabel.astro';
+import Button from './Button.astro';
+import { CONTACT, SOCIALS } from '../data/content.ts';
+---
+<section id="contact" class="section cv-auto">
+  <div class="container">
+    <div class="contact" data-reveal>
+      <div class="contact__scan" aria-hidden="true"></div>
+      <SectionLabel tone="cyan">// 05 — CONTACT.SH</SectionLabel>
+      <h2 class="contact__title">{CONTACT.heading}</h2>
+      <p class="contact__body">{CONTACT.body}</p>
+      <div class="contact__cta">
+        <Button href={CONTACT.primary.href} variant="primary" size="lg">{CONTACT.primary.label}</Button>
+        <Button href={CONTACT.secondary.href} target="_blank" rel="noopener" variant="secondary" size="lg">{CONTACT.secondary.label}</Button>
+      </div>
+      <ul class="contact__socials">
+        {SOCIALS.map((s) => (
+          <li>
+            <a href={s.href} target={s.href.startsWith('mailto') ? undefined : '_blank'} rel="noopener">
+              <span class="contact__k">{s.label}</span>
+              <span class="contact__v">{s.value} ↗</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .contact {
+    position: relative; overflow: hidden; text-align: center;
+    border: 1.5px solid var(--neon-magenta); border-radius: var(--radius-lg);
+    box-shadow: var(--glow-magenta-sm), var(--shadow-card); background: var(--void-800);
+    padding: clamp(36px, 7vw, 72px);
+  }
+  .contact__scan {
+    position: absolute; inset: 0; pointer-events: none; opacity: .4;
+    background: var(--bg-scanlines); background-size: 100% 4px; mix-blend-mode: overlay;
+  }
+  .contact :global(.seclabel) { position: relative; }
+  .contact__title {
+    position: relative; font-family: var(--font-neon);
+    font-size: clamp(2rem, 6vw, 3.6rem); color: var(--neon-cyan);
+    text-shadow: var(--text-glow-cyan); margin: 20px 0 10px; line-height: 1.1;
+  }
+  .contact__body {
+    position: relative; font-family: var(--font-mono); font-size: var(--fs-lead);
+    color: var(--text-body); max-width: 48ch; margin: 0 auto 30px;
+  }
+  .contact__cta { position: relative; display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .contact__socials {
+    position: relative; list-style: none; margin: 36px 0 0; padding: 28px 0 0;
+    border-top: 1px solid var(--void-500);
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 28px;
+  }
+  .contact__socials a {
+    display: inline-flex; flex-direction: column; align-items: center; gap: 2px;
+    text-decoration: none;
+  }
+  .contact__k {
+    font-family: var(--font-mono); font-size: var(--fs-xs); letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--text-faint);
+  }
+  .contact__v {
+    font-family: var(--font-mono); font-size: var(--fs-sm); font-weight: 700;
+    color: var(--chrome-200); transition: color var(--dur);
+  }
+  .contact__socials a:hover .contact__v { color: var(--neon-cyan); text-shadow: var(--text-glow-cyan); }
+</style>

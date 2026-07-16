@@ -1,0 +1,122 @@
+---
+import SectionLabel from './SectionLabel.astro';
+import { WORDS } from '../data/content.ts';
+const f = WORDS.featured;
+---
+<section id="words" class="section cv-auto">
+  <div class="container">
+    <SectionLabel tone="gold">// 04 — WORDS.MD</SectionLabel>
+    <h2 class="words__title" data-reveal>Things I wrote down</h2>
+    <p class="words__intro" data-reveal>{WORDS.intro}</p>
+
+    <a class="letter" href={f.href} target="_blank" rel="noopener" data-reveal>
+      <div class="letter__meta">
+        <span class="letter__kicker">{f.kicker}</span>
+        <span class="letter__date">{f.date}</span>
+      </div>
+      <h3 class="letter__title">{f.title}</h3>
+      <p class="letter__blurb">{f.blurb}</p>
+      <blockquote class="letter__quote">“{f.quote}”</blockquote>
+      <span class="letter__cta">Read the letter ↗</span>
+      <div class="letter__scan" aria-hidden="true"></div>
+    </a>
+
+    <div class="papers">
+      <div class="papers__label" data-reveal>Academic publications — from the medicine era</div>
+      <ol class="papers__list">
+        {WORDS.papers.map((p, i) => (
+          <li class="paper" data-reveal>
+            <span class="paper__num">{String(i + 1).padStart(2, '0')}</span>
+            <span class="paper__meta">
+              <span class="paper__title">{p.title}</span>
+              <span class="paper__venue">{p.venue}</span>
+            </span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+  .words__title {
+    font-family: var(--font-display); font-weight: 900; font-size: var(--fs-h2);
+    color: var(--text-strong); text-transform: uppercase; margin: 14px 0 8px;
+  }
+  .words__intro {
+    font-family: var(--font-mono); font-size: var(--fs-body); color: var(--text-muted);
+    margin: 0 0 36px; max-width: 60ch;
+  }
+
+  /* Featured letter */
+  .letter {
+    position: relative; display: block; overflow: hidden;
+    border: 1.5px solid var(--sun-gold); border-radius: var(--radius-lg);
+    background: linear-gradient(135deg, rgba(255,138,61,.10), rgba(21,13,46,.6));
+    box-shadow: var(--glow-gold), var(--shadow-card);
+    padding: clamp(24px, 4vw, 40px); margin-bottom: 44px;
+    transition: transform var(--dur) var(--ease-snap), box-shadow var(--dur);
+  }
+  .letter:hover { transform: translateY(-4px); box-shadow: 0 0 20px rgb(var(--gold-rgb) / .5), var(--shadow-card); }
+  .letter__meta { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .letter__kicker {
+    font-family: var(--font-mono); font-size: var(--fs-xs); font-weight: 700;
+    letter-spacing: 0.18em; text-transform: uppercase; color: var(--sun-gold);
+  }
+  .letter__date {
+    font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--text-muted);
+    letter-spacing: 0.08em;
+  }
+  .letter__title {
+    font-family: var(--font-display); font-weight: 900; font-size: clamp(1.4rem, 3vw, 2.1rem);
+    color: var(--text-strong); margin: 14px 0 14px; max-width: 24ch; line-height: 1.1;
+  }
+  .letter__blurb {
+    font-family: var(--font-mono); font-size: var(--fs-body); color: var(--text-body);
+    line-height: 1.65; margin: 0 0 18px; max-width: 62ch;
+  }
+  .letter__quote {
+    font-family: var(--font-mono); font-style: italic; font-size: var(--fs-lead);
+    color: var(--sun-gold); margin: 0 0 20px; padding-left: 18px;
+    border-left: 2px solid var(--sun-gold); max-width: 54ch; line-height: 1.5;
+  }
+  .letter__cta {
+    font-family: var(--font-mono); font-weight: 700; font-size: var(--fs-sm);
+    letter-spacing: 0.08em; text-transform: uppercase; color: var(--sun-gold);
+    text-shadow: var(--text-glow-gold);
+  }
+  .letter__scan {
+    position: absolute; inset: 0; pointer-events: none; opacity: .3;
+    background: var(--bg-scanlines); background-size: 100% 4px; mix-blend-mode: overlay;
+  }
+
+  /* Academic papers */
+  .papers__label {
+    font-family: var(--font-mono); font-size: var(--fs-xs); letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--chrome-600); margin-bottom: 16px;
+  }
+  .papers__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+  .paper {
+    display: flex; align-items: baseline; gap: 18px;
+    padding: 18px 22px; border-radius: var(--radius-md);
+    border: 1px solid var(--void-500); background: var(--void-800);
+    transition: border-color var(--dur), transform var(--dur);
+  }
+  .paper:hover { border-color: var(--sun-gold); transform: translateX(6px); }
+  .paper__num {
+    font-family: var(--font-display); font-weight: 900; font-size: 1rem;
+    color: var(--sun-gold); min-width: 30px;
+  }
+  .paper__meta { display: flex; flex-direction: column; gap: 4px; }
+  .paper__title {
+    font-family: var(--font-mono); font-size: var(--fs-body); font-weight: 700;
+    color: var(--text-strong); line-height: 1.4;
+  }
+  .paper__venue {
+    font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--text-muted);
+    letter-spacing: 0.06em;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .letter:hover, .paper:hover { transform: none; }
+  }
+</style>

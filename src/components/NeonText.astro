@@ -1,0 +1,18 @@
+---
+interface Props {
+  tone?: 'magenta' | 'cyan' | 'purple';
+  font?: 'inherit' | 'neon' | 'display';
+  class?: string;
+}
+const { tone = 'magenta', font = 'inherit', class: cls = '' } = Astro.props;
+---
+<span class:list={['neon', `t-${tone}`, `f-${font}`, cls]}><slot /></span>
+
+<style>
+  .neon { color: var(--hue); text-shadow: var(--gl); }
+  .t-magenta { --hue: var(--neon-magenta); --gl: var(--text-glow-magenta); }
+  .t-cyan    { --hue: var(--neon-cyan);    --gl: var(--text-glow-cyan); }
+  .t-purple  { --hue: var(--neon-purple);  --gl: var(--text-glow-purple); }
+  .f-neon    { font-family: var(--font-neon); }
+  .f-display { font-family: var(--font-display); }
+</style>

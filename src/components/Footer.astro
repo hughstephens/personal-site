@@ -1,0 +1,50 @@
+---
+import { SITE } from '../data/content.ts';
+const year = new Date().getFullYear();
+---
+<footer class="footer">
+  <div class="container footer__inner">
+    <span class="footer__mark">Hugh</span>
+
+    <div class="footer__controls" role="group" aria-label="Site controls">
+      <button type="button" id="palette-toggle" class="ctl"><span aria-hidden="true">◐</span> Palette</button>
+      <button type="button" id="motion-toggle" class="ctl" aria-pressed="false">Motion: <span data-motion-state>on</span></button>
+      <button type="button" id="audio-toggle" class="ctl" aria-pressed="false"><span aria-hidden="true">♪</span> Audio: <span data-audio-state>off</span></button>
+      <button type="button" id="terminal-toggle" class="ctl"><span aria-hidden="true">&gt;_</span> Terminal</button>
+    </div>
+
+    <span class="footer__copy">© {year} {SITE.name} · {SITE.location} · made with too many buttons</span>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    position: relative; z-index: var(--z-content);
+    border-top: 1px solid var(--void-500); background: var(--void-900);
+  }
+  .footer__inner {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 16px 24px; flex-wrap: wrap; padding-block: 40px;
+  }
+  .footer__mark {
+    font-family: var(--font-neon); font-size: 1.6rem; color: var(--neon-magenta);
+    text-shadow: var(--text-glow-magenta);
+  }
+  .footer__controls { display: flex; flex-wrap: wrap; gap: 8px; }
+  .ctl {
+    font-family: var(--font-mono); font-size: 0.7rem; font-weight: 700;
+    letter-spacing: 0.1em; text-transform: uppercase; color: var(--chrome-400);
+    background: var(--void-800); border: 1px solid var(--void-500);
+    border-radius: var(--radius-pill); padding: 7px 13px; cursor: pointer;
+    transition: color var(--dur), border-color var(--dur), box-shadow var(--dur);
+  }
+  .ctl:hover { color: var(--neon-cyan); border-color: var(--neon-cyan); box-shadow: var(--glow-cyan-sm); }
+  .ctl[aria-pressed='true'] { color: var(--neon-magenta); border-color: var(--neon-magenta); box-shadow: var(--glow-magenta-sm); }
+  .footer__copy {
+    font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--text-faint);
+    letter-spacing: 0.1em; text-transform: uppercase;
+  }
+  @media (max-width: 720px) {
+    .footer__inner { flex-direction: column; align-items: flex-start; }
+  }
+</style>

@@ -1,0 +1,62 @@
+---
+interface Props {
+  variant?: 'primary' | 'secondary' | 'ghost' | 'gold';
+  size?: 'sm' | 'md' | 'lg';
+  href?: string;
+  class?: string;
+  [key: string]: any;
+}
+const { variant = 'primary', size = 'md', href, class: cls = '', ...rest } = Astro.props;
+const Tag = href ? 'a' : 'button';
+---
+<Tag class:list={['btn', `btn--${variant}`, `btn--${size}`, cls]} href={href} {...rest}>
+  <slot />
+</Tag>
+
+<style>
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-mono);
+    font-weight: 700;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: var(--radius-pill);
+    cursor: pointer;
+    white-space: nowrap;
+    border: 2px solid transparent;
+    transition: transform var(--dur) var(--ease-snap),
+      box-shadow var(--dur) var(--ease-snap), filter var(--dur), color var(--dur);
+  }
+  .btn--sm { padding: 8px 16px; font-size: 0.72rem; letter-spacing: 0.14em; }
+  .btn--md { padding: 13px 26px; font-size: 0.82rem; letter-spacing: 0.16em; }
+  .btn--lg { padding: 18px 38px; font-size: 0.95rem; letter-spacing: 0.18em; }
+
+  .btn--primary {
+    background: var(--neon-magenta); color: var(--void-900);
+    border-color: var(--neon-magenta); box-shadow: var(--glow-magenta-sm);
+  }
+  .btn--secondary {
+    background: transparent; color: var(--neon-cyan);
+    border-color: var(--neon-cyan); box-shadow: var(--glow-cyan-sm);
+  }
+  .btn--ghost {
+    background: transparent; color: var(--chrome-200); border-color: var(--void-500);
+  }
+  .btn--gold {
+    background: var(--sun-gold); color: var(--void-900);
+    border-color: var(--sun-gold); box-shadow: var(--glow-gold);
+  }
+
+  .btn:hover { transform: translateY(-2px); filter: brightness(1.12); }
+  .btn--primary:hover { box-shadow: var(--glow-magenta); }
+  .btn--secondary:hover { box-shadow: var(--glow-cyan); color: var(--neon-cyan); }
+  .btn--gold:hover { box-shadow: var(--glow-gold), 0 0 30px rgb(var(--gold-rgb) / .4); }
+  .btn--ghost:hover { border-color: var(--neon-cyan); color: var(--neon-cyan); }
+  .btn:active { transform: translateY(0); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .btn:hover { transform: none; }
+  }
+</style>

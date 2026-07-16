@@ -1,0 +1,83 @@
+---
+import Button from './Button.astro';
+import { NAV, LINKS } from '../data/content.ts';
+---
+<nav class="nav" id="nav" aria-label="Primary">
+  <a href="#top" class="nav__mark" data-glitch aria-label="Hugh Stephens — top of page">Hugh</a>
+  <div class="nav__right">
+    <ul class="nav__links">
+      {NAV.map((l) => <li><a href={l.href} class="nav__link">{l.label}</a></li>)}
+    </ul>
+    <Button href={LINKS.linkedin} target="_blank" rel="noopener" variant="secondary" size="sm">
+      LinkedIn ↗
+    </Button>
+  </div>
+</nav>
+
+<script>
+  const nav = document.getElementById('nav');
+  let ticking = false;
+  const onScroll = () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      nav?.classList.toggle('is-scrolled', window.scrollY > 40);
+      ticking = false;
+    });
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+</script>
+
+<style>
+  .nav {
+    position: fixed; inset: 0 0 auto 0; z-index: var(--z-nav);
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 16px; padding: 14px var(--gutter);
+    background: transparent; border-bottom: 1px solid transparent;
+    transition: background var(--dur), border-color var(--dur), backdrop-filter var(--dur);
+  }
+  .nav.is-scrolled {
+    background: rgba(7, 4, 15, 0.72);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    border-bottom-color: var(--void-500);
+  }
+  .nav__mark {
+    font-family: var(--font-neon); font-size: 1.5rem; line-height: 1;
+    color: var(--neon-magenta); text-shadow: var(--text-glow-magenta);
+    text-decoration: none; animation: neon-flicker 6s infinite;
+  }
+  .nav__mark:hover { color: var(--neon-magenta); }
+  .nav__right { display: flex; align-items: center; gap: clamp(16px, 3vw, 34px); }
+  .nav__links {
+    display: flex; align-items: center; gap: clamp(16px, 3vw, 34px);
+    list-style: none; margin: 0; padding: 0;
+  }
+  .nav__link {
+    font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--chrome-200); text-decoration: none;
+  }
+  .nav__link:hover { color: var(--neon-cyan); }
+
+  /* Keep the full menu visible at every size — shrink, don't hide. */
+  @media (max-width: 720px) {
+    .nav { padding: 10px var(--gutter); }
+    .nav__right { gap: clamp(12px, 3.5vw, 20px); }
+    .nav__links { gap: clamp(12px, 3.5vw, 20px); }
+  }
+  @media (max-width: 620px) {
+    /* the LinkedIn CTA is redundant on mobile (present in hero + contact) */
+    .nav__right > :global(.btn) { display: none; }
+    .nav__mark { font-size: 1.2rem; }
+    .nav__link { font-size: 0.66rem; letter-spacing: 0.06em; }
+  }
+  @media (max-width: 380px) {
+    .nav { padding-inline: 16px; }
+    .nav__mark { font-size: 1.05rem; }
+    .nav__links { gap: 11px; }
+    .nav__link { font-size: 0.6rem; letter-spacing: 0.02em; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .nav__mark { animation: none; }
+  }
+</style>

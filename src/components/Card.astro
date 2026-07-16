@@ -1,0 +1,36 @@
+---
+interface Props {
+  glow?: 'none' | 'magenta' | 'cyan' | 'purple';
+  interactive?: boolean;
+  class?: string;
+  [key: string]: any;
+}
+const { glow = 'none', interactive = false, class: cls = '', ...rest } = Astro.props;
+---
+<div class:list={['card', `glow-${glow}`, { interactive }, cls]} {...rest}>
+  <slot />
+</div>
+
+<style>
+  .card {
+    background: var(--surface-card);
+    border-radius: var(--radius-lg);
+    padding: var(--space-6);
+    border: 1px solid var(--void-500);
+    box-shadow: var(--shadow-card);
+    transition: transform var(--dur) var(--ease-snap), box-shadow var(--dur) var(--ease-snap);
+  }
+  .glow-magenta { border: 1.5px solid var(--neon-magenta); box-shadow: var(--glow-magenta-sm), var(--shadow-card); }
+  .glow-cyan    { border: 1.5px solid var(--neon-cyan);    box-shadow: var(--glow-cyan-sm), var(--shadow-card); }
+  .glow-purple  { border: 1.5px solid var(--neon-purple);  box-shadow: var(--glow-purple-sm), var(--shadow-card); }
+
+  .card.interactive:hover { transform: translateY(-4px); }
+  .card.interactive.glow-none:hover  { box-shadow: var(--shadow-card), 0 24px 50px rgba(0,0,0,.5); }
+  .card.interactive.glow-magenta:hover { box-shadow: var(--glow-magenta), var(--shadow-card); }
+  .card.interactive.glow-cyan:hover    { box-shadow: var(--glow-cyan), var(--shadow-card); }
+  .card.interactive.glow-purple:hover  { box-shadow: var(--glow-purple), var(--shadow-card); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .card.interactive:hover { transform: none; }
+  }
+</style>

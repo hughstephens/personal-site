@@ -1,0 +1,17 @@
+---
+interface Props { class?: string; }
+const { class: cls = '' } = Astro.props;
+---
+<span class:list={['tag', cls]}><slot /></span>
+
+<style>
+  .tag {
+    display: inline-flex; align-items: center;
+    font-family: var(--font-mono); font-size: var(--fs-sm);
+    color: var(--chrome-200); padding: 5px 12px;
+    border-radius: var(--radius-sm); border: 1px solid var(--void-500);
+    background: var(--void-700); white-space: nowrap;
+    transition: border-color var(--dur), color var(--dur);
+  }
+  .tag:hover { border-color: var(--neon-cyan); color: var(--neon-cyan); }
+</style>

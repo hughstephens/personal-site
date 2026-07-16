@@ -1,0 +1,77 @@
+---
+// Page-wide space backdrop (fixed). Drifting nebula + two parallax starfields
+// + a faint neon grid + low scanlines. All movement is transform/opacity only.
+// Shooting stars are injected by the motion island (see motion.ts).
+---
+<div class="backdrop" aria-hidden="true">
+  <div class="bd__nebula"></div>
+  <div class="bd__stars bd__stars--far"></div>
+  <div class="bd__stars bd__stars--near"></div>
+  <div class="bd__grid"></div>
+  <div class="bd__shoot" data-shoot></div>
+  <div class="bd__scan"></div>
+</div>
+
+<style>
+  .backdrop {
+    position: fixed; inset: 0; z-index: var(--z-base);
+    overflow: hidden; background: var(--bg-page); pointer-events: none;
+  }
+
+  /* drifting nebula clouds */
+  .bd__nebula {
+    position: absolute; inset: -15%;
+    background:
+      radial-gradient(38% 30% at 22% 18%, rgb(var(--purple-rgb) / .28), transparent 60%),
+      radial-gradient(40% 34% at 82% 30%, rgb(var(--magenta-rgb) / .20), transparent 62%),
+      radial-gradient(46% 40% at 60% 88%, rgb(var(--cyan-rgb) / .14), transparent 64%);
+    filter: blur(24px);
+    animation: nebula-drift 42s ease-in-out infinite, aurora-hue 16s ease-in-out infinite;
+    will-change: transform, opacity;
+  }
+
+  /* parallax starfields — layers are taller than the viewport and translate up
+     by an integer number of tiles, so the loop is seamless */
+  .bd__stars {
+    position: absolute; left: 0; right: 0; top: 0; height: calc(100% + 1300px);
+    will-change: transform;
+  }
+  .bd__stars--far {
+    background-image:
+      radial-gradient(1px 1px at 20px 30px, rgba(255,255,255,.7), transparent),
+      radial-gradient(1px 1px at 120px 80px, rgba(210,200,255,.6), transparent),
+      radial-gradient(1.5px 1.5px at 70px 160px, rgba(255,255,255,.5), transparent);
+    background-size: 200px 200px; opacity: .5;
+    animation: star-drift-slow 90s linear infinite, aurora-hue 6s ease-in-out infinite;
+  }
+  .bd__stars--near {
+    background-image:
+      radial-gradient(1.6px 1.6px at 40px 60px, rgb(var(--cyan-rgb) / .8), transparent),
+      radial-gradient(2px 2px at 180px 220px, rgb(var(--magenta-rgb) / .7), transparent),
+      radial-gradient(1.4px 1.4px at 260px 120px, rgba(255,255,255,.8), transparent);
+    background-size: 300px 300px; opacity: .6;
+    animation: star-drift-fast 60s linear infinite, aurora-hue 4.5s ease-in-out infinite .6s;
+  }
+
+  .bd__grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgb(var(--magenta-rgb) / .12) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(var(--magenta-rgb) / .12) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(120% 95% at 50% 0%, #000 25%, transparent 82%);
+    -webkit-mask-image: radial-gradient(120% 95% at 50% 0%, #000 25%, transparent 82%);
+  }
+
+  .bd__shoot { position: absolute; inset: 0; }
+
+  .bd__scan {
+    position: absolute; inset: 0;
+    background: var(--bg-scanlines); background-size: 100% 4px;
+    mix-blend-mode: overlay; opacity: .18;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bd__nebula, .bd__stars--far, .bd__stars--near { animation: none; }
+  }
+</style>

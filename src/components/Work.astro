@@ -1,0 +1,70 @@
+---
+import SectionLabel from './SectionLabel.astro';
+import Card from './Card.astro';
+import Tag from './Tag.astro';
+import { WORK } from '../data/content.ts';
+---
+<section id="work" class="section cv-auto">
+  <div class="container">
+    <SectionLabel tone="purple">// 03 — WORK.EXE</SectionLabel>
+    <h2 class="work__title" data-reveal>Built &amp; backed</h2>
+    <p class="work__intro" data-reveal>{WORK.intro}</p>
+    <div class="work__grid">
+      {WORK.items.map((c) => (
+        <Card glow={c.tone} interactive class="work__card" data-reveal>
+          <div class="work__top">
+            <span class:list={['work__dot', `t-${c.tone}`]} aria-hidden="true"></span>
+            <span class="work__kind">{c.kind}</span>
+          </div>
+          <h3 class="work__name">{c.name}</h3>
+          <p class="work__body">{c.body}</p>
+          <div class="work__tags">
+            {c.tags.map((t) => <Tag>{t}</Tag>)}
+          </div>
+          <a class:list={['work__link', `t-${c.tone}`]} href={c.href} target="_blank" rel="noopener">
+            Visit {c.name} ↗
+          </a>
+        </Card>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .work__title {
+    font-family: var(--font-display); font-weight: 900; font-size: var(--fs-h2);
+    color: var(--text-strong); text-transform: uppercase; margin: 14px 0 8px;
+  }
+  .work__intro {
+    font-family: var(--font-mono); font-size: var(--fs-body); color: var(--text-muted);
+    margin: 0 0 40px; max-width: 60ch;
+  }
+  .work__grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px;
+  }
+  .work__card { display: flex; flex-direction: column; gap: 14px; }
+  .work__top { display: flex; align-items: center; gap: 10px; }
+  .work__dot { width: 10px; height: 10px; border-radius: 50%; background: var(--hue); box-shadow: 0 0 10px var(--hue); }
+  .t-magenta { --hue: var(--neon-magenta); }
+  .t-cyan    { --hue: var(--neon-cyan); }
+  .t-purple  { --hue: var(--neon-purple); }
+  .work__kind {
+    font-family: var(--font-mono); font-size: var(--fs-xs); letter-spacing: 0.16em;
+    text-transform: uppercase; color: var(--text-muted);
+  }
+  .work__name {
+    font-family: var(--font-display); font-weight: 800; font-size: 1.6rem;
+    color: var(--text-strong); margin: 0;
+  }
+  .work__body {
+    font-family: var(--font-mono); font-size: var(--fs-sm); color: var(--text-body);
+    line-height: 1.65; margin: 0; max-width: 54ch;
+  }
+  .work__tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 2px; }
+  .work__link {
+    margin-top: auto; font-family: var(--font-mono); font-weight: 700; font-size: var(--fs-sm);
+    letter-spacing: 0.06em; text-transform: uppercase; color: var(--hue);
+    text-shadow: 0 0 10px var(--hue); padding-top: 6px;
+  }
+  .work__link:hover { color: var(--hue); filter: brightness(1.15); }
+</style>

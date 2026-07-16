@@ -1,0 +1,76 @@
+---
+import SectionLabel from './SectionLabel.astro';
+import Badge from './Badge.astro';
+import { ABOUT } from '../data/content.ts';
+---
+<section id="about" class="section cv-auto about">
+  <div class="container">
+    <SectionLabel tone="cyan">// 01 — WHO_IS_THIS_GUY.TXT</SectionLabel>
+    <div class="about__grid">
+      <div class="about__prose">
+        <h2 data-reveal>{ABOUT.heading}</h2>
+        {ABOUT.body.map((p) => <p data-reveal set:html={p} />)}
+      </div>
+      <div class="about__aside">
+        <div class="about__stats">
+          {ABOUT.stats.map((s) => (
+            <div class:list={['stat', `t-${s.tone}`]} data-reveal>
+              <div class="stat__n">{s.n}</div>
+              <div class="stat__l">{s.l}</div>
+            </div>
+          ))}
+        </div>
+        <div class="about__honors">
+          {ABOUT.honors.map((h) => (
+            <div data-reveal><Badge tone={h.tone}>★ {h.label}</Badge></div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about__grid {
+    display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: clamp(24px, 5vw, 72px); margin-top: 24px; align-items: start;
+  }
+  .about__prose h2 {
+    font-family: var(--font-display); font-weight: 900; font-size: var(--fs-h2);
+    color: var(--text-strong); text-transform: uppercase; margin: 0 0 22px; max-width: 20ch;
+  }
+  .about__prose p {
+    font-family: var(--font-mono); font-size: var(--fs-body); color: var(--text-body);
+    line-height: var(--lh-body); margin: 0 0 16px; max-width: 62ch;
+  }
+  .about__prose :global(strong) { color: var(--neon-pink); font-weight: 700; }
+  .about__prose :global(em) { color: var(--chrome-50); font-style: italic; }
+
+  .about__aside { position: sticky; top: 90px; display: flex; flex-direction: column; gap: 18px; }
+  .about__stats { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .stat {
+    border: 1px solid var(--void-500); border-radius: var(--radius-md);
+    padding: 16px; background: var(--void-700);
+    transition: transform var(--dur) var(--ease-bounce), border-color var(--dur);
+  }
+  .stat:hover { transform: translateY(-3px) rotate(-2deg); border-color: var(--hue); }
+  .t-magenta { --hue: var(--neon-magenta); --gl: var(--text-glow-magenta); }
+  .t-cyan    { --hue: var(--neon-cyan);    --gl: var(--text-glow-cyan); }
+  .t-purple  { --hue: var(--neon-purple);  --gl: var(--text-glow-purple); }
+  .t-gold    { --hue: var(--sun-gold);     --gl: var(--text-glow-gold); }
+  .stat__n {
+    font-family: var(--font-display); font-weight: 900; font-size: 1.9rem;
+    color: var(--hue); text-shadow: var(--gl);
+  }
+  .stat__l {
+    font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-muted);
+    text-transform: uppercase; letter-spacing: 0.08em; margin-top: 2px;
+  }
+  .about__honors { display: flex; flex-wrap: wrap; gap: 10px; }
+
+  @media (max-width: 860px) {
+    .about__grid { grid-template-columns: 1fr; }
+    .about__aside { position: static; }
+    .stat:hover { transform: none; }
+  }
+</style>

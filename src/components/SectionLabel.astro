@@ -1,0 +1,28 @@
+---
+// Mono eyebrow styled like a code comment / filename, e.g. "// 01 — ABOUT.TXT".
+// The text carries [data-typewriter] so the motion island can type it out on
+// scroll-in. A blinking block cursor sits after it (pure CSS).
+interface Props {
+  tone?: 'cyan' | 'magenta' | 'purple' | 'gold';
+  class?: string;
+}
+const { tone = 'cyan', class: cls = '' } = Astro.props;
+---
+<span class:list={['seclabel', `t-${tone}`, cls]}>
+  <span class="seclabel__text" data-typewriter><slot /></span
+  ><span class="seclabel__cursor" aria-hidden="true">_</span>
+</span>
+
+<style>
+  .seclabel {
+    display: inline-flex; align-items: baseline;
+    font-family: var(--font-mono); font-size: var(--fs-eyebrow);
+    letter-spacing: var(--ls-eyebrow); text-transform: uppercase;
+    color: var(--hue);
+  }
+  .t-cyan    { --hue: var(--neon-cyan); }
+  .t-magenta { --hue: var(--neon-magenta); }
+  .t-purple  { --hue: var(--neon-purple); }
+  .t-gold    { --hue: var(--sun-gold); }
+  .seclabel__cursor { margin-left: 2px; animation: blink 1.1s steps(1) infinite; }
+</style>

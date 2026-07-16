@@ -1,0 +1,101 @@
+---
+import '../styles/global.css';
+import { SITE, LINKS } from '../data/content.ts';
+
+const canonical = SITE.url;
+const ogImage = `${SITE.url}/og.png`;
+const beacon = import.meta.env.PUBLIC_CF_BEACON; // Cloudflare Web Analytics token
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: SITE.name,
+  url: SITE.url,
+  image: ogImage,
+  jobTitle: 'General Partner',
+  worksFor: { '@type': 'Organization', name: 'Galileo Ventures', url: LINKS.galileo },
+  homeLocation: { '@type': 'Place', name: 'Melbourne, Australia' },
+  description: SITE.description,
+  sameAs: [LINKS.linkedin, LINKS.x, LINKS.galileo, LINKS.sked],
+};
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{SITE.title}</title>
+    <meta name="description" content={SITE.description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#07040f" />
+    <meta name="color-scheme" content="dark" />
+
+    <!-- Open Graph / Twitter -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Hugh Stephens" />
+    <meta property="og:title" content={SITE.title} />
+    <meta property="og:description" content={SITE.description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={SITE.title} />
+    <meta name="twitter:description" content={SITE.description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <!-- Favicon -->
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <!-- Preload above-the-fold fonts -->
+    <link rel="preload" href="/fonts/monoton-400-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/orbitron-400-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/space-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin />
+
+    <!-- Pre-paint state: arm boot + restore palette/motion prefs before first paint
+         (prevents FOUC and only shows the boot overlay when it should actually play). -->
+    <script is:inline>
+      (function () {
+        var d = document.documentElement;
+        d.classList.add('js');
+        try {
+          var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+          var motionOff = localStorage.getItem('motion') === 'off';
+          var booted = sessionStorage.getItem('booted');
+          var p = localStorage.getItem('palette');
+          if (p && p !== 'default') d.setAttribute('data-palette', p);
+          if (motionOff) d.setAttribute('data-motion', 'off');
+          if (!reduce && !motionOff && !booted) d.classList.add('booting');
+        } catch (e) {}
+      })();
+    </script>
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    {beacon && (
+      <script defer src="https://static.cloudflareinsights.com/beacon.min.js"
+        data-cf-beacon={`{"token": "${beacon}"}`}></script>
+    )}
+  </head>
+  <body>
+    <a class="skip-link" href="#about">Skip to content</a>
+
+    <!-- CRT power-on overlay. Hidden by default; shown only when html.booting is
+         set by the pre-paint script (first visit this session, motion allowed).
+         No-JS / reduced-motion users never see it. -->
+    <div class="boot" data-boot aria-hidden="true">
+      <div class="boot__scan" data-boot-scan></div>
+      <div class="boot__inner">
+        <pre class="boot__log" data-boot-log></pre>
+      </div>
+      <button type="button" class="boot__skip" data-boot-skip>Skip ▸</button>
+    </div>
+
+    <slot />
+    <script>
+      import { initMain } from '../scripts/main';
+      initMain();
+    </script>
+  </body>
+</html>
