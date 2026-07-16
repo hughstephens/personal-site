@@ -22,3 +22,6 @@ node_modules/
 
 # local design-system reference (source of truth lives in ~/Downloads)
 design-ref/
+
+.dev.vars*
+!.dev.vars.example
