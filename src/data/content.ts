@@ -7,7 +7,7 @@
 export const SITE = {
   name: 'Hugh Stephens',
   domain: 'hughstephens.com',
-  url: 'https://www.hughstephens.com',
+  url: 'https://hughstephens.com',
   title: 'Hugh Stephens — pushes buttons, makes internet',
   description:
     'Hugh Stephens — Melbourne technology entrepreneur and investor. General Partner at Galileo Ventures, founder of Sked Social. Bootstrapper, occasional academic, full-time button-pusher.',

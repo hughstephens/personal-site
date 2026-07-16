@@ -1,9 +1,9 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
-// Static output (default) → deploy dist/ to Cloudflare Pages.
+// Static build → served from a Cloudflare Worker via Static Assets (wrangler.jsonc).
 export default defineConfig({
-  site: 'https://www.hughstephens.com',
+  site: 'https://hughstephens.com',
   integrations: [sitemap()],
   build: {
     // Inline small stylesheets to cut render-blocking requests.

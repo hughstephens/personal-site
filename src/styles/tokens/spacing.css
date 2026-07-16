@@ -38,9 +38,9 @@
   --z-base:      0;
   --z-scene:     1;
   --z-content:   2;
-  --z-cursor:    40;
   --z-nav:       50;
   --z-cat:       60;
   --z-terminal:  70;
   --z-boot:      100;
+  --z-cursor:    120; /* the neon cursor rides above everything, incl. nav + modals */
 }

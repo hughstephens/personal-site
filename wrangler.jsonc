@@ -1,0 +1,13 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "personal-site",
+  "compatibility_date": "2026-07-17",
+  // Deployed under the "Sked Social" Cloudflare account.
+  "account_id": "bfe0389055dad31d583b520eeccb991c",
+  // Serve the Astro static build directly from Workers Static Assets.
+  // No Worker script needed for a purely static site.
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  }
+}
